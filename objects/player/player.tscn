@@ -1,0 +1,95 @@
+[gd_scene load_steps=7 format=3 uid="uid://ckmqkyqqjxq33"]
+
+[ext_resource type="Script" uid="uid://cyqcsfsfd83of" path="res://objects/player/player.gd" id="1_cqmt1"]
+[ext_resource type="Material" uid="uid://nh5hymx1r4yf" path="res://resources/materials/codaw_dither_q8.tres" id="2_g7ett"]
+[ext_resource type="Texture2D" uid="uid://dihvjdjyglcgx" path="res://objects/player/drag_outline.svg" id="3_jnjyq"]
+[ext_resource type="Texture2D" uid="uid://dvstqanb2iwwd" path="res://objects/player/drag_base.svg" id="3_ssrue"]
+
+[sub_resource type="Gradient" id="Gradient_cqmt1"]
+offsets = PackedFloat32Array(0, 0.6924731, 1)
+colors = PackedColorArray(0.9137255, 0.9647059, 0.88235295, 1, 0.8156863, 0.7764706, 0.6901961, 1, 0.50980395, 0.49019608, 0.49019608, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g7ett"]
+gradient = SubResource("Gradient_cqmt1")
+fill = 1
+fill_from = Vector2(0.07692308, 0.072649576)
+fill_to = Vector2(0.6111111, 0.8803419)
+
+[node name="Player" type="Node2D"]
+z_index = 100
+script = ExtResource("1_cqmt1")
+
+[node name="Sprite" type="Node2D" parent="."]
+position = Vector2(7, 14)
+scale = Vector2(2, 2)
+
+[node name="Pointer" type="Node2D" parent="Sprite"]
+
+[node name="Line2D" type="Line2D" parent="Sprite/Pointer"]
+z_index = -2
+position = Vector2(-3.5, -7)
+points = PackedVector2Array(0, 0, 0, 13, 4, 11, 6, 15, 8, 14, 6, 10, 10, 8)
+closed = true
+width = 4.0
+default_color = Color(0.17254902, 0.18039216, 0.1764706, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Shadow" type="Polygon2D" parent="Sprite/Pointer"]
+z_index = -1
+position = Vector2(-1.4999998, -5)
+color = Color(0.1254902, 0.12941177, 0.14509805, 0.42352942)
+polygon = PackedVector2Array(0, 0, 0, 13, 0, 13, 3.5089955, 11.245501, 4, 11, 6, 15, 8, 14, 6, 10, 6.4614577, 9.76927, 10, 8)
+
+[node name="Polygon2D" type="Polygon2D" parent="Sprite/Pointer"]
+clip_children = 1
+position = Vector2(-3.5, -7)
+color = Color(0.9137255, 0.9647059, 0.88235295, 1)
+polygon = PackedVector2Array(0, 0, 0, 13, 0, 13, 3.5089955, 11.245501, 4, 11, 6, 15, 8, 14, 6, 10, 6.4614577, 9.76927, 10, 8)
+
+[node name="TextureRect" type="TextureRect" parent="Sprite/Pointer/Polygon2D"]
+material = ExtResource("2_g7ett")
+offset_right = 10.0
+offset_bottom = 15.333334
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_g7ett")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Grab" type="Node2D" parent="Sprite"]
+visible = false
+
+[node name="DragOutline" type="Sprite2D" parent="Sprite/Grab"]
+modulate = Color(0.17254902, 0.18039216, 0.1764706, 1)
+z_index = -2
+position = Vector2(6, 7)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_jnjyq")
+
+[node name="Shadow" type="Sprite2D" parent="Sprite/Grab"]
+modulate = Color(0.1254902, 0.12941177, 0.14509805, 0.42352942)
+z_index = -1
+position = Vector2(8, 9)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_ssrue")
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite/Grab"]
+clip_children = 1
+position = Vector2(6, 7)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_ssrue")
+
+[node name="TextureRect" type="TextureRect" parent="Sprite/Grab/Sprite2D"]
+material = ExtResource("2_g7ett")
+anchors_preset = -1
+anchor_left = -0.46875
+anchor_top = -0.453125
+anchor_right = -0.09375
+anchor_bottom = -0.15104167
+offset_right = 10.0
+offset_bottom = 15.333334
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_g7ett")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true

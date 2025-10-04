@@ -1,0 +1,14 @@
+[gd_resource type="GradientTexture2D" load_steps=2 format=3 uid="uid://h5x0lkt3pdnl"]
+
+[sub_resource type="Gradient" id="Gradient_6xur5"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.030201342, 0.29194632, 0.48322147, 0.82550335, 1)
+colors = PackedColorArray(0.9098039, 0.8627451, 0.6784314, 1, 1, 0.827451, 0.2509804, 1, 0.89411765, 0.2627451, 0.14901961, 1, 0.74509805, 0.09019608, 0.23137255, 1, 0.8352941, 0.24313726, 0.5176471, 1, 0.27058825, 0.50980395, 0.78039217, 1)
+
+[resource]
+gradient = SubResource("Gradient_6xur5")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.2863248, 0.23504274)
+fill_to = Vector2(0.8247863, 0.9444444)

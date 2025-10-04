@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3 uid="uid://jdl6syoxkf0r"]
+
+[ext_resource type="Script" uid="uid://bxm5rpt45kanq" path="res://components/misc/fancy_circle.gd" id="1_kwgvr"]
+[ext_resource type="Script" uid="uid://bdn6fawc3h5hx" path="res://objects/collectable/collectable.gd" id="1_vkowb"]
+[ext_resource type="Material" uid="uid://nh5hymx1r4yf" path="res://resources/materials/codaw_dither_q8.tres" id="2_7q351"]
+[ext_resource type="Texture2D" uid="uid://h5x0lkt3pdnl" path="res://assets/textures/yellow_red_blue_gradient.tres" id="3_7q351"]
+[ext_resource type="Script" uid="uid://8nek4dt7n78g" path="res://components/movement/collide_and_bounce.gd" id="5_rvkpd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7q351"]
+radius = 64.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["bounceable_body"]]
+input_pickable = true
+motion_mode = 1
+platform_on_leave = 2
+script = ExtResource("1_vkowb")
+weight_multiplier = 0.5
+
+[node name="RingDraw2" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("1_kwgvr")
+width = 8.0
+radius = 64.0
+draw_color = Color(0.17254902, 0.18039216, 0.1764706, 1)
+metadata/_custom_type_script = "uid://bxm5rpt45kanq"
+
+[node name="RingDraw3" type="Node2D" parent="."]
+z_index = -1
+position = Vector2(16, 16)
+script = ExtResource("1_kwgvr")
+width = 0.0
+radius = 60.0
+draw_color = Color(0.1254902, 0.12941177, 0.14509805, 1)
+fill_color = Color(0.1254902, 0.12941177, 0.14509805, 0.42352942)
+metadata/_custom_type_script = "uid://bxm5rpt45kanq"
+
+[node name="RingDraw" type="Node2D" parent="."]
+clip_children = 1
+script = ExtResource("1_kwgvr")
+width = 0.0
+radius = 64.0
+fill_color = Color(1, 0, 0, 1)
+metadata/_custom_type_script = "uid://bxm5rpt45kanq"
+
+[node name="TextureRect" type="TextureRect" parent="RingDraw"]
+material = ExtResource("2_7q351")
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("3_7q351")
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7q351")
+
+[node name="CollideAndBounce" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("5_rvkpd")
+body = NodePath("..")
+bounce_strength = 0.9
+metadata/_custom_type_script = "uid://8nek4dt7n78g"

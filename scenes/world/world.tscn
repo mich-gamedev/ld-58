@@ -1,0 +1,138 @@
+[gd_scene load_steps=14 format=3 uid="uid://ca5q2ibqmsn1"]
+
+[ext_resource type="PackedScene" uid="uid://jdl6syoxkf0r" path="res://objects/collectable/collectable.tscn" id="1_dphjl"]
+[ext_resource type="Shader" uid="uid://cdbco7d4qgiy1" path="res://resources/shaders/noise_scaled/bubble_noise.gdshader" id="2_sl2e5"]
+[ext_resource type="FontFile" uid="uid://dh15ktolm25j0" path="res://assets/fonts/DM_Serif_Display/DMSerifDisplay-Regular.ttf" id="3_6m72w"]
+[ext_resource type="FontFile" uid="uid://ctmcd01ve1r6n" path="res://assets/fonts/Public_Sans/static/PublicSans-Medium.ttf" id="4_v5dby"]
+[ext_resource type="PackedScene" uid="uid://ckmqkyqqjxq33" path="res://objects/player/player.tscn" id="5_t5ptc"]
+[ext_resource type="Shader" uid="uid://dx46ifb5p8puv" path="res://resources/shaders/grain/grain.gdshader" id="5_v5dby"]
+
+[sub_resource type="Gradient" id="Gradient_1fp7r"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6m72w"]
+gradient = SubResource("Gradient_1fp7r")
+
+[sub_resource type="Gradient" id="Gradient_v5dby"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t5ptc"]
+gradient = SubResource("Gradient_v5dby")
+fill_to = Vector2(0.05, 0)
+repeat = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bq33v"]
+shader = ExtResource("2_sl2e5")
+shader_parameter/noise_texture = SubResource("GradientTexture2D_t5ptc")
+shader_parameter/gradient = SubResource("GradientTexture1D_6m72w")
+shader_parameter/scroll_speed = Vector2(0.25, 0)
+shader_parameter/alpha_gate = 0.55000000819566
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t5ptc"]
+shader = ExtResource("5_v5dby")
+shader_parameter/noise_intensity = 0.06000000285
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t5ptc"]
+normal = Vector2(1, 0)
+
+[node name="World" type="Node2D"]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+z_index = -100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer"]
+clip_children = 1
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/ColorRect2"]
+material = SubResource("ShaderMaterial_bq33v")
+layout_mode = 0
+offset_left = -41.000008
+offset_top = 804.0
+offset_right = 415.32672
+offset_bottom = 2185.2295
+rotation = -1.6422107
+mouse_filter = 2
+color = Color(0.50980395, 0.49019608, 0.49019608, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 17.0
+offset_right = 246.0
+offset_bottom = 89.33334
+theme_override_colors/font_color = Color(0.9137255, 0.9647059, 0.88235295, 1)
+theme_override_fonts/font = ExtResource("3_6m72w")
+theme_override_font_sizes/font_size = 64
+text = "T-120 SP"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 17.0
+offset_top = 74.0
+offset_right = 245.99988
+offset_bottom = 163.33334
+theme_override_colors/font_color = Color(0.8156863, 0.7764706, 0.6901961, 1)
+theme_override_fonts/font = ExtResource("4_v5dby")
+theme_override_font_sizes/font_size = 28
+text = "VIDEO CASSETE"
+horizontal_alignment = 1
+
+[node name="Area2D" parent="." instance=ExtResource("1_dphjl")]
+position = Vector2(552, 240)
+
+[node name="Player" parent="." instance=ExtResource("5_t5ptc")]
+position = Vector2(583, 284)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_t5ptc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(8, 0)
+shape = SubResource("WorldBoundaryShape2D_t5ptc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1280, 8)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_t5ptc")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1272, 720)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_t5ptc")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 712)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_t5ptc")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_dphjl")]
+position = Vector2(1107, 302)
+
+[node name="CharacterBody2D2" parent="." instance=ExtResource("1_dphjl")]
+position = Vector2(358, 606)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)

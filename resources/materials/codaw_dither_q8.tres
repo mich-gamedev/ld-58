@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://nh5hymx1r4yf"]
+
+[ext_resource type="Shader" uid="uid://t87ujectnmb2" path="res://resources/shaders/dither/codaw_noise.gdshader" id="1_y8brh"]
+
+[resource]
+shader = ExtResource("1_y8brh")
+shader_parameter/quantize_groups = 8

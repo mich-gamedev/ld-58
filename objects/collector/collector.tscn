@@ -1,0 +1,188 @@
+[gd_scene load_steps=19 format=3 uid="uid://tr2wm5in35jb"]
+
+[ext_resource type="Shader" uid="uid://5sphf5fpvvyh" path="res://resources/shaders/dotted_line/dotted_line.gdshader" id="1_o2o54"]
+[ext_resource type="Script" uid="uid://dh46s8bpbrpim" path="res://objects/collector/collector.gd" id="2_xoqxl"]
+[ext_resource type="Shader" uid="uid://cdbco7d4qgiy1" path="res://resources/shaders/noise_scaled/bubble_noise.gdshader" id="3_ttpno"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xoqxl"]
+shader = ExtResource("1_o2o54")
+shader_parameter/direction = -1.0
+shader_parameter/frequency = 30.0
+shader_parameter/speed = 20.0
+shader_parameter/radius = 0.999999977648
+shader_parameter/line_thickness = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ttpno"]
+bg_color = Color(1, 0, 0, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8156863, 0.7764706, 0.6901961, 1)
+anti_aliasing = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttpno"]
+resource_local_to_scene = true
+size = Vector2(348, 221)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hunsi"]
+bg_color = Color(0.17254902, 0.18039216, 0.1764706, 1)
+
+[sub_resource type="Gradient" id="Gradient_hunsi"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d26fn"]
+gradient = SubResource("Gradient_hunsi")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.51, 0.51)
+repeat = 2
+
+[sub_resource type="Gradient" id="Gradient_4yeb8"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7jpie"]
+gradient = SubResource("Gradient_4yeb8")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5rdce"]
+shader = ExtResource("3_ttpno")
+shader_parameter/noise_texture = SubResource("GradientTexture2D_7jpie")
+shader_parameter/gradient = SubResource("GradientTexture2D_d26fn")
+shader_parameter/scroll_speed = Vector2(0, 0)
+shader_parameter/alpha_gate = 0.40999999083568
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d26fn"]
+bg_color = Color(0.1254902, 0.12941177, 0.14509805, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ulwg"]
+shader = ExtResource("3_ttpno")
+shader_parameter/noise_texture = SubResource("GradientTexture2D_7jpie")
+shader_parameter/gradient = SubResource("GradientTexture2D_d26fn")
+shader_parameter/scroll_speed = Vector2(0, 0)
+shader_parameter/alpha_gate = 0.999999977648
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yeb8"]
+bg_color = Color(0.17254902, 0.18039216, 0.1764706, 1)
+
+[sub_resource type="Animation" id="Animation_3bwrr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:material:shader_parameter/alpha_gate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.40999999083568]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel2:material:shader_parameter/alpha_gate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.999999977648]
+}
+
+[sub_resource type="Animation" id="Animation_nm4id"]
+resource_name = "pulse"
+length = 1.3
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:material:shader_parameter/alpha_gate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.3),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [0.999999977648, 0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel2:material:shader_parameter/alpha_gate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 1.3),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [0.999999977648, 0.999999977648, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rjt4c"]
+_data = {
+&"RESET": SubResource("Animation_3bwrr"),
+&"pulse": SubResource("Animation_nm4id")
+}
+
+[node name="Panel" type="Panel"]
+z_index = -10
+material = SubResource("ShaderMaterial_xoqxl")
+offset_right = 279.0
+offset_bottom = 252.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ttpno")
+script = ExtResource("2_xoqxl")
+
+[node name="Area2D" type="Area2D" parent="." groups=["collector_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(211, 160)
+shape = SubResource("RectangleShape2D_ttpno")
+
+[node name="Panel3" type="Panel" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hunsi")
+
+[node name="Panel" type="Panel" parent="."]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_5rdce")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d26fn")
+
+[node name="Panel2" type="Panel" parent="."]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_7ulwg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4yeb8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rjt4c")
+}
+autoplay = "pulse"
+
+[connection signal="resized" from="." to="." method="_on_resized"]

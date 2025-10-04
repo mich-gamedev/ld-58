@@ -20,6 +20,7 @@ z_index = 100
 script = ExtResource("1_cqmt1")
 
 [node name="Sprite" type="Node2D" parent="."]
+unique_name_in_owner = true
 position = Vector2(7, 14)
 scale = Vector2(2, 2)
 

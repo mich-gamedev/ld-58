@@ -3,7 +3,7 @@ shader_type canvas_item;
 uniform sampler2D noise_texture;
 uniform sampler2D gradient;
 uniform vec2 scroll_speed;
-uniform float alpha_gate: hint_range(0.0, 1.0, 0.05) = 0.5;
+uniform float alpha_gate: hint_range(0.0, 1.0, 0.01) = 0.5;
 
 void fragment() {
 	vec2 scroll_offset = TIME * scroll_speed;

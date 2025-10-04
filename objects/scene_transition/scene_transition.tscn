@@ -1,0 +1,91 @@
+[gd_scene load_steps=11 format=3 uid="uid://bovt2jvarc2de"]
+
+[ext_resource type="Shader" uid="uid://cdbco7d4qgiy1" path="res://resources/shaders/noise_scaled/bubble_noise.gdshader" id="1_4wl4c"]
+
+[sub_resource type="Gradient" id="Gradient_ybla4"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4favm"]
+gradient = SubResource("Gradient_ybla4")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_xh1sk"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gsf0l"]
+gradient = SubResource("Gradient_xh1sk")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.55, 0.55)
+repeat = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_awc58"]
+shader = ExtResource("1_4wl4c")
+shader_parameter/noise_texture = SubResource("GradientTexture2D_gsf0l")
+shader_parameter/gradient = SubResource("GradientTexture2D_4favm")
+shader_parameter/scroll_speed = Vector2(0, 0)
+shader_parameter/alpha_gate = 0.999999977648
+
+[sub_resource type="Animation" id="Animation_4wl4c"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/alpha_gate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.3186402, 1),
+"update": 0,
+"values": [0.999999977648, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ybla4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/alpha_gate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.999999977648]
+}
+
+[sub_resource type="Animation" id="Animation_4favm"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/alpha_gate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.27739263, 1),
+"update": 0,
+"values": [0.0, 0.999999977648]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xh1sk"]
+_data = {
+&"RESET": SubResource("Animation_ybla4"),
+&"close": SubResource("Animation_4wl4c"),
+&"open": SubResource("Animation_4favm")
+}
+
+[node name="ColorRect" type="ColorRect"]
+material = SubResource("ShaderMaterial_awc58")
+offset_right = 212.0
+offset_bottom = 137.0
+color = Color(0.078431375, 0.078431375, 0.078431375, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_xh1sk")
+}

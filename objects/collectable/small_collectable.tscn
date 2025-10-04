@@ -1,0 +1,152 @@
+[gd_scene load_steps=11 format=3 uid="uid://d06e3234nlkcd"]
+
+[ext_resource type="Script" uid="uid://bdn6fawc3h5hx" path="res://objects/collectable/collectable.gd" id="1_ja8xr"]
+[ext_resource type="Script" uid="uid://bxm5rpt45kanq" path="res://components/misc/fancy_circle.gd" id="2_iexf6"]
+[ext_resource type="Material" uid="uid://nh5hymx1r4yf" path="res://resources/materials/codaw_dither_q8.tres" id="3_nhvym"]
+[ext_resource type="AnimationLibrary" uid="uid://dr4ahkgh0dvwh" path="res://objects/collectable/anims.res" id="5_ja8xr"]
+[ext_resource type="Script" uid="uid://8nek4dt7n78g" path="res://components/movement/collide_and_bounce.gd" id="5_uuy3f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iexf6"]
+radius = 32.0
+
+[sub_resource type="Gradient" id="Gradient_5jqls"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.06236559, 0.27741936, 0.49892473, 0.9204301)
+colors = PackedColorArray(0.9098039, 0.8627451, 0.6784314, 1, 1, 0.827451, 0.2509804, 1, 0.8352941, 0.24313726, 0.5176471, 1, 0.74509805, 0.09019608, 0.23137255, 1, 0.4745098, 0.49019608, 0.87058824, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ja8xr"]
+gradient = SubResource("Gradient_5jqls")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.4059829, 0.3846154)
+fill_to = Vector2(0.6025641, 0.8717949)
+
+[sub_resource type="Animation" id="Animation_ja8xr"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite/RingDraw3:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6, 6)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:z_index")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iexf6"]
+_data = {
+&"RESET": SubResource("Animation_ja8xr")
+}
+
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["bounceable_body", "collectable"]]
+collision_mask = 3
+input_pickable = true
+motion_mode = 1
+platform_on_leave = 2
+script = ExtResource("1_ja8xr")
+weight_multiplier = 0.8
+radius = 28.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_iexf6")
+
+[node name="CollideAndBounce" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("5_uuy3f")
+body = NodePath("..")
+bounce_strength = 0.5
+metadata/_custom_type_script = "uid://8nek4dt7n78g"
+
+[node name="Sprite" type="Node2D" parent="."]
+
+[node name="RingDraw2" type="Node2D" parent="Sprite"]
+z_index = -2
+script = ExtResource("2_iexf6")
+width = 8.0
+radius = 32.0
+draw_color = Color(0.17254902, 0.18039216, 0.1764706, 1)
+metadata/_custom_type_script = "uid://bxm5rpt45kanq"
+
+[node name="RingDraw3" type="Node2D" parent="Sprite"]
+z_index = -1
+position = Vector2(6, 6)
+script = ExtResource("2_iexf6")
+width = 0.0
+radius = 28.0
+draw_color = Color(0.1254902, 0.12941177, 0.14509805, 1)
+fill_color = Color(0.1254902, 0.12941177, 0.14509805, 0.42352942)
+metadata/_custom_type_script = "uid://bxm5rpt45kanq"
+
+[node name="RingDraw" type="Node2D" parent="Sprite"]
+clip_children = 1
+script = ExtResource("2_iexf6")
+width = 0.0
+radius = 32.0
+fill_color = Color(1, 0, 0, 1)
+metadata/_custom_type_script = "uid://bxm5rpt45kanq"
+
+[node name="TextureRect" type="TextureRect" parent="Sprite/RingDraw"]
+material = ExtResource("3_nhvym")
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_ja8xr")
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_iexf6"),
+&"anims": ExtResource("5_ja8xr")
+}
+autoplay = "RESET"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_iexf6")
+
+[connection signal="area_entered" from="Area2D" to="." method="_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

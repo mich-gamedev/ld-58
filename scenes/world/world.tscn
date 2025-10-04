@@ -1,11 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://ca5q2ibqmsn1"]
+[gd_scene load_steps=18 format=3 uid="uid://ca5q2ibqmsn1"]
 
 [ext_resource type="PackedScene" uid="uid://jdl6syoxkf0r" path="res://objects/collectable/collectable.tscn" id="1_dphjl"]
 [ext_resource type="Shader" uid="uid://cdbco7d4qgiy1" path="res://resources/shaders/noise_scaled/bubble_noise.gdshader" id="2_sl2e5"]
-[ext_resource type="FontFile" uid="uid://dh15ktolm25j0" path="res://assets/fonts/DM_Serif_Display/DMSerifDisplay-Regular.ttf" id="3_6m72w"]
-[ext_resource type="FontFile" uid="uid://ctmcd01ve1r6n" path="res://assets/fonts/Public_Sans/static/PublicSans-Medium.ttf" id="4_v5dby"]
+[ext_resource type="Script" uid="uid://4diw2y0lymco" path="res://scenes/world/ball_spawner.gd" id="5_bq33v"]
 [ext_resource type="PackedScene" uid="uid://ckmqkyqqjxq33" path="res://objects/player/player.tscn" id="5_t5ptc"]
 [ext_resource type="Shader" uid="uid://dx46ifb5p8puv" path="res://resources/shaders/grain/grain.gdshader" id="5_v5dby"]
+[ext_resource type="PackedScene" uid="uid://d06e3234nlkcd" path="res://objects/collectable/small_collectable.tscn" id="7_bq33v"]
 
 [sub_resource type="Gradient" id="Gradient_1fp7r"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
@@ -34,6 +34,50 @@ shader_parameter/noise_intensity = 0.06000000285
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t5ptc"]
 normal = Vector2(1, 0)
 
+[sub_resource type="Curve2D" id="Curve2D_6m72w"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -64, -64, 0, 0, 0, 0, 1344, -64, 0, 0, 0, 0, 1344, 784, 0, 0, 0, 0, -64, 784, 0, 0, 0, 0, -64, -64)
+}
+point_count = 5
+
+[sub_resource type="Animation" id="Animation_t5ptc"]
+resource_name = "pulse"
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": ["Drag select to start.", "Drag select to start..", "Drag select to start...", "Drag select to start..", "Drag select to start."]
+}
+
+[sub_resource type="Animation" id="Animation_bq33v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Drag select to start."]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j2gmx"]
+_data = {
+&"RESET": SubResource("Animation_bq33v"),
+&"pulse": SubResource("Animation_t5ptc")
+}
+
 [node name="World" type="Node2D"]
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
@@ -59,37 +103,13 @@ mouse_filter = 2
 [node name="ColorRect" type="ColorRect" parent="MarginContainer/ColorRect2"]
 material = SubResource("ShaderMaterial_bq33v")
 layout_mode = 0
-offset_left = -41.000008
-offset_top = 804.0
-offset_right = 415.32672
-offset_bottom = 2185.2295
+offset_left = -27.0
+offset_top = 822.0
+offset_right = 429.32672
+offset_bottom = 2203.2295
 rotation = -1.6422107
 mouse_filter = 2
 color = Color(0.50980395, 0.49019608, 0.49019608, 1)
-
-[node name="Label" type="Label" parent="."]
-offset_left = 17.0
-offset_right = 246.0
-offset_bottom = 89.33334
-theme_override_colors/font_color = Color(0.9137255, 0.9647059, 0.88235295, 1)
-theme_override_fonts/font = ExtResource("3_6m72w")
-theme_override_font_sizes/font_size = 64
-text = "T-120 SP"
-horizontal_alignment = 1
-
-[node name="Label2" type="Label" parent="."]
-offset_left = 17.0
-offset_top = 74.0
-offset_right = 245.99988
-offset_bottom = 163.33334
-theme_override_colors/font_color = Color(0.8156863, 0.7764706, 0.6901961, 1)
-theme_override_fonts/font = ExtResource("4_v5dby")
-theme_override_font_sizes/font_size = 28
-text = "VIDEO CASSETE"
-horizontal_alignment = 1
-
-[node name="Area2D" parent="." instance=ExtResource("1_dphjl")]
-position = Vector2(552, 240)
 
 [node name="Player" parent="." instance=ExtResource("5_t5ptc")]
 position = Vector2(583, 284)
@@ -108,6 +128,8 @@ mouse_filter = 2
 metadata/_edit_lock_ = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(8, 0)
@@ -128,11 +150,74 @@ position = Vector2(0, 712)
 rotation = 4.712389
 shape = SubResource("WorldBoundaryShape2D_t5ptc")
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("1_dphjl")]
-position = Vector2(1107, 302)
-
-[node name="CharacterBody2D2" parent="." instance=ExtResource("1_dphjl")]
-position = Vector2(358, 606)
-
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(640, 360)
+process_callback = 0
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+layer = 19
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer2"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0.1254902, 0.12941177, 0.14509805, 1)
+
+[node name="Control" type="Control" parent="CanvasLayer2/HBoxContainer"]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0.1254902, 0.12941177, 0.14509805, 1)
+
+[node name="BallSpawner" type="Path2D" parent="."]
+unique_name_in_owner = true
+curve = SubResource("Curve2D_6m72w")
+script = ExtResource("5_bq33v")
+max_balls = 6
+balls = Dictionary[PackedScene, float]({
+ExtResource("7_bq33v"): 4.0,
+ExtResource("1_dphjl"): 1.0
+})
+
+[node name="Timer" type="Timer" parent="BallSpawner"]
+wait_time = 0.45
+one_shot = true
+
+[node name="Label" type="Label" parent="."]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 167.0
+offset_bottom = 41.083332
+theme_type_variation = &"HeaderLarge"
+text = "Drag select to start."
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Label"]
+libraries = {
+&"": SubResource("AnimationLibrary_j2gmx")
+}
+autoplay = "pulse"
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 23.0
+offset_top = 34.0
+offset_right = 188.0
+offset_bottom = 73.08333
+text = "game by _michdev"
+
+[connection signal="timeout" from="BallSpawner/Timer" to="BallSpawner" method="_on_timer_timeout"]

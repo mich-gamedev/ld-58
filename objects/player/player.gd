@@ -18,7 +18,7 @@ func _process(_delta: float) -> void:
 	global_position = get_global_mouse_position()
 	if _temp_collector:
 		var rect = Rect2(_base_position, Vector2()).expand(get_global_mouse_position())
-		rect.size = rect.size.min(Vector2.ONE * 256)
+		rect.size = rect.size.min(Vector2.ONE * 216)
 		_temp_collector.global_position = rect.position
 		_temp_collector.size = rect.size
 

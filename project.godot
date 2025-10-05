@@ -30,6 +30,7 @@ window/stretch/aspect="expand"
 
 bounceable_body=""
 collectable=""
+kill_collectables=""
 
 [gui]
 
@@ -47,6 +48,7 @@ click={
 [layer_names]
 
 2d_physics/layer_2="WORLD_WALLS"
+2d_physics/layer_3="KILL_COLLECTABLES"
 
 [physics]
 

@@ -1,8 +1,9 @@
-[gd_scene load_steps=19 format=3 uid="uid://tr2wm5in35jb"]
+[gd_scene load_steps=22 format=3 uid="uid://tr2wm5in35jb"]
 
 [ext_resource type="Shader" uid="uid://5sphf5fpvvyh" path="res://resources/shaders/dotted_line/dotted_line.gdshader" id="1_o2o54"]
 [ext_resource type="Script" uid="uid://dh46s8bpbrpim" path="res://objects/collector/collector.gd" id="2_xoqxl"]
 [ext_resource type="Shader" uid="uid://cdbco7d4qgiy1" path="res://resources/shaders/noise_scaled/bubble_noise.gdshader" id="3_ttpno"]
+[ext_resource type="Material" uid="uid://nh5hymx1r4yf" path="res://resources/materials/codaw_dither_q8.tres" id="4_hunsi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xoqxl"]
 shader = ExtResource("1_o2o54")
@@ -65,6 +66,15 @@ shader_parameter/alpha_gate = 0.999999977648
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yeb8"]
 bg_color = Color(0.17254902, 0.18039216, 0.1764706, 1)
+
+[sub_resource type="Gradient" id="Gradient_ttpno"]
+colors = PackedColorArray(0.078431375, 0.078431375, 0.078431375, 1, 0.1254902, 0.12941177, 0.14509805, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hunsi"]
+gradient = SubResource("Gradient_ttpno")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
 
 [sub_resource type="Animation" id="Animation_3bwrr"]
 length = 0.001
@@ -178,6 +188,18 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4yeb8")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+show_behind_parent = true
+material = ExtResource("4_hunsi")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_hunsi")
+expand_mode = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

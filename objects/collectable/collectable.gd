@@ -7,6 +7,8 @@ var falling_in: bool
 
 @export_range(0, 1, 0.01) var weight_multiplier: float = 1
 @export var radius: float = 64
+@export var worth: int = 1
+
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var area: Area2D = $Area2D
 @onready var sprite: Node2D = $Sprite
@@ -54,14 +56,20 @@ func _area_entered(entered_area: Area2D) -> void:
 		falling_in = true
 		collector = entered_area
 		velocity *= .5
+		z_index = -1
 		if pressing:
 			pressing = false
 			Player.set_sprite("Pointer")
+	elif entered_area.is_in_group(&"kill_collectables") and !falling_in:
+		queue_free()
 
 func _on_area_2d_area_exited(exited_area: Area2D) -> void:
 	if exited_area.is_in_group(&"collector_area"):
 		falling_in = false
+		z_index = 0
 		anim.play(&"anims/RESET")
 
 func done_falling() -> void:
+	LoopManager.points += worth
+	LoopManager.money += worth
 	queue_free()

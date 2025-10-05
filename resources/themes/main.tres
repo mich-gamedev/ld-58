@@ -10,3 +10,4 @@ HeaderLarge/colors/font_color = Color(0.9137255, 0.9647059, 0.88235295, 1)
 HeaderLarge/font_sizes/font_size = 28
 HeaderLarge/fonts/font = ExtResource("1_lhqq7")
 Label/colors/font_color = Color(0.8156863, 0.7764706, 0.6901961, 1)
+RichTextLabel/colors/default_color = Color(0.8156863, 0.7764706, 0.6901961, 1)
